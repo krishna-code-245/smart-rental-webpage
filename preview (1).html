@@ -1,208 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login & Sign Up</title>
 
-    <meta charset="UTF-8">
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#4a6cf7;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+.container{
+    width:350px;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,.2);
+}
 
-    <title>AI Smart Property Investment Advisor</title>
+h2{
+    text-align:center;
+}
 
-    <style>
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+    box-sizing:border-box;
+}
 
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family:Arial, sans-serif;
-        }
+button{
+    width:100%;
+    padding:12px;
+    background:#4a6cf7;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
 
-        body{
-            background:#0f172a;
-            color:white;
-            min-height:100vh;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            padding:40px;
-        }
+button:hover{
+    background:#2d52e5;
+}
 
-        .container{
-            width:100%;
-            max-width:900px;
-            background:#1e293b;
-            padding:40px;
-            border-radius:20px;
-            box-shadow:0 0 20px rgba(0,0,0,0.5);
-        }
+.form{
+    display:none;
+}
 
-        h1{
-            text-align:center;
-            color:#38bdf8;
-            margin-bottom:20px;
-        }
+.form.active{
+    display:block;
+}
 
-        p{
-            text-align:center;
-            color:#cbd5e1;
-            margin-bottom:30px;
-        }
+.link{
+    text-align:center;
+    margin-top:10px;
+}
 
-        .grid{
-            display:grid;
-            grid-template-columns:1fr 1fr;
-            gap:20px;
-        }
-
-        .input-group{
-            display:flex;
-            flex-direction:column;
-        }
-
-        label{
-            margin-bottom:8px;
-            color:#cbd5e1;
-        }
-
-        input{
-            padding:14px;
-            border:none;
-            border-radius:10px;
-            background:#334155;
-            color:white;
-            font-size:16px;
-        }
-
-        button{
-            margin-top:30px;
-            width:100%;
-            padding:16px;
-            background:#38bdf8;
-            border:none;
-            border-radius:12px;
-            font-size:18px;
-            font-weight:bold;
-            cursor:pointer;
-        }
-
-        button:hover{
-            background:#0ea5e9;
-        }
-
-        @media(max-width:768px){
-
-            .grid{
-                grid-template-columns:1fr;
-            }
-
-        }
-
-    </style>
+a{
+    cursor:pointer;
+    color:blue;
+}
+</style>
 
 </head>
-
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <h1>AI Smart Property Investment Advisor</h1>
+<div id="login" class="form active">
 
-        <p>
-            Predict property prices using Artificial Intelligence
-        </p>
+<h2>Login</h2>
 
-        <!-- CONNECT TO RENDER BACKEND -->
+<form action="/login" method="POST">
 
-        <form
-            action="https://YOUR-RENDER-URL.onrender.com/predict"
-            method="POST"
-        >
+<input type="email" name="email" placeholder="Email Address" required>
 
-            <div class="grid">
+<input type="password" name="password" placeholder="Password" required>
 
-                <div class="input-group">
+<button type="submit">Login</button>
 
-                    <label>Overall Quality</label>
+</form>
 
-                    <input
-                        type="number"
-                        name="OverallQual"
-                        required
-                    >
+<div class="link">
+Don't have an account?
+<a onclick="showSignup()">Sign Up</a>
+</div>
 
-                </div>
+</div>
 
-                <div class="input-group">
+<div id="signup" class="form">
 
-                    <label>Living Area Sqft</label>
+<h2>Sign Up</h2>
 
-                    <input
-                        type="number"
-                        name="GrLivArea"
-                        required
-                    >
+<form action="/signup" method="POST">
 
-                </div>
+<input type="text" name="name" placeholder="Full Name" required>
 
-                <div class="input-group">
+<input type="email" name="email" placeholder="Email Address" required>
 
-                    <label>Garage Capacity</label>
+<input type="password" name="password" placeholder="Password" required>
 
-                    <input
-                        type="number"
-                        name="GarageCars"
-                        required
-                    >
+<button type="submit">Create Account</button>
 
-                </div>
+</form>
 
-                <div class="input-group">
+<div class="link">
+Already have an account?
+<a onclick="showLogin()">Login</a>
+</div>
 
-                    <label>Basement Sqft</label>
+</div>
 
-                    <input
-                        type="number"
-                        name="TotalBsmtSF"
-                        required
-                    >
+</div>
 
-                </div>
+<script>
 
-                <div class="input-group">
+function showSignup(){
+    document.getElementById("login").classList.remove("active");
+    document.getElementById("signup").classList.add("active");
+}
 
-                    <label>Bathrooms</label>
+function showLogin(){
+    document.getElementById("signup").classList.remove("active");
+    document.getElementById("login").classList.add("active");
+}
 
-                    <input
-                        type="number"
-                        name="FullBath"
-                        required
-                    >
-
-                </div>
-
-                <div class="input-group">
-
-                    <label>Year Built</label>
-
-                    <input
-                        type="number"
-                        name="YearBuilt"
-                        required
-                    >
-
-                </div>
-
-            </div>
-
-            <button type="submit">
-                Analyze Property
-            </button>
-
-        </form>
-
-    </div>
+</script>
 
 </body>
-
 </html>
